@@ -254,42 +254,45 @@ export const Settings: React.FC<SettingsProps> = ({ isHighContrast }) => {
 
   return (
     <div className={`min-h-screen ${isHighContrast ? 'bg-black text-white' : 'bg-gray-50'}`}>
-      <div className="max-w-7xl mx-auto p-6">
-        <div className="flex gap-6 min-h-[calc(100vh-12rem)]">
-          {/* Left Sidebar Navigation */}
-          <div className="w-64 flex-shrink-0">
-            <Card className="h-full">
-              <CardHeader>
-                <CardTitle className="text-xl">Settings</CardTitle>
-              </CardHeader>
-              <CardContent className="p-0">
-                <nav className="space-y-1">
-                  {settingSections.map((section) => {
-                    const Icon = section.icon;
-                    return (
-                      <button
-                        key={section.id}
-                        onClick={() => setActiveSection(section.id)}
-                        className={`w-full flex items-center gap-3 px-4 py-3 text-left text-lg hover:bg-accent hover:text-accent-foreground transition-colors ${
-                          activeSection === section.id 
-                            ? 'bg-accent text-accent-foreground font-medium' 
-                            : ''
-                        }`}
-                      >
-                        <Icon className="h-5 w-5" />
-                        {section.label}
-                      </button>
-                    );
-                  })}
-                </nav>
-              </CardContent>
-            </Card>
+      <div className="max-w-4xl mx-auto p-6">
+        <div className="space-y-6">
+          {/* Page Title */}
+          <div>
+            <h1 className="text-3xl font-bold">Settings</h1>
           </div>
 
+          {/* Navigation Menu */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-xl">Settings Categories</CardTitle>
+            </CardHeader>
+            <CardContent className="p-0">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1 p-4">
+                {settingSections.map((section) => {
+                  const Icon = section.icon;
+                  return (
+                    <button
+                      key={section.id}
+                      onClick={() => setActiveSection(section.id)}
+                      className={`flex items-center gap-3 px-4 py-3 text-left text-lg hover:bg-accent hover:text-accent-foreground transition-colors rounded-md ${
+                        activeSection === section.id 
+                          ? 'bg-accent text-accent-foreground font-medium' 
+                          : ''
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" />
+                      {section.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </CardContent>
+          </Card>
+
           {/* Main Content Area */}
-          <div className="flex-1">
+          <div>
             <div className="mb-6">
-              <h1 className="text-3xl font-bold">{getSectionTitle()}</h1>
+              <h2 className="text-2xl font-semibold">{getSectionTitle()}</h2>
             </div>
             {renderMainContent()}
           </div>
