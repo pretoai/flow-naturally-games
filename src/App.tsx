@@ -16,6 +16,7 @@ import { SignIn } from "./pages/SignIn";
 import { Dashboard } from "./pages/Dashboard";
 import { Billing } from "./pages/Billing";
 import { ErrorPage } from "./pages/ErrorPage";
+import { Settings } from "./pages/Settings";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -52,6 +53,7 @@ const App = () => {
                 <Route path="/signin" element={<SignIn isHighContrast={isHighContrast} />} />
                 <Route path="/dashboard" element={<Dashboard isHighContrast={isHighContrast} />} />
                 <Route path="/billing" element={<Billing isHighContrast={isHighContrast} />} />
+                <Route path="/settings" element={<Settings isHighContrast={isHighContrast} />} />
                 <Route path="/error" element={<ErrorPage isHighContrast={isHighContrast} />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
