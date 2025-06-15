@@ -13,6 +13,16 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   isHighContrast, 
   onToggleContrast 
 }) => {
+  const handleNotificationsClick = () => {
+    console.log('Notifications clicked');
+    // TODO: Implement notifications functionality
+  };
+
+  const handleUserMenuClick = () => {
+    console.log('User menu clicked');
+    // TODO: Implement user menu functionality
+  };
+
   return (
     <header className={`fixed top-0 right-0 left-64 z-40 h-16 ${
       isHighContrast 
@@ -41,6 +51,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             size="icon" 
             className="min-h-[44px] min-w-[44px]"
             aria-label="View notifications"
+            onClick={handleNotificationsClick}
           >
             <Bell className="h-5 w-5" />
           </Button>
@@ -50,6 +61,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             size="icon" 
             className="min-h-[44px] min-w-[44px]"
             aria-label="User account menu"
+            onClick={handleUserMenuClick}
           >
             <User className="h-5 w-5" />
           </Button>
