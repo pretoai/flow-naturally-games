@@ -20,6 +20,18 @@ export const Dashboard: React.FC = () => {
 
   return (
     <div className="flex flex-col h-full space-y-6">
+      {/* Greeting Section */}
+      <div className="flex flex-col space-y-2">
+        <h1 className="text-3xl font-medium">
+          Good morning, Agnes! Ready to flow?
+        </h1>
+        <div className="flex items-center gap-2">
+          <span className="text-2xl font-semibold text-orange-600">
+            🔥 5 Day Flow Streak!
+          </span>
+        </div>
+      </div>
+      
       {/* Game Selection Grid - Main content */}
       <div className="flex-shrink-0">
         <GameSelectionGrid isHighContrast={isHighContrast} />

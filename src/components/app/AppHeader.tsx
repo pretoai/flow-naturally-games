@@ -32,18 +32,8 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           ? 'bg-black text-white border-white' 
           : 'bg-white text-gray-900 border-gray-200'
       } border-b shadow-sm`}>
-        <div className="flex items-center justify-between h-full px-6">
-          <div>
-            <h2 className="text-xl font-medium">
-              Good morning, Agnes! Ready to flow?
-            </h2>
-          </div>
-          
+        <div className="flex items-center justify-end h-full px-6">
           <div className="flex items-center gap-4">
-            <span className="text-lg font-semibold text-orange-600">
-              🔥 5 Day Flow Streak!
-            </span>
-            
             <AccessibilityToggle
               isHighContrast={isHighContrast}
               onToggle={handleContrastToggle}

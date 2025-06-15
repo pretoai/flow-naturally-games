@@ -54,37 +54,37 @@ const App = () => {
 
             {/* App Routes - Use AppLayout */}
             <Route path="/dashboard" element={
-              <AppLayout isHighContrast={isHighContrast}>
-                <Dashboard isHighContrast={isHighContrast} />
+              <AppLayout>
+                <Dashboard />
               </AppLayout>
             } />
             <Route path="/family" element={
-              <AppLayout isHighContrast={isHighContrast}>
+              <AppLayout>
                 <Family isHighContrast={isHighContrast} />
               </AppLayout>
             } />
             <Route path="/progress" element={
-              <AppLayout isHighContrast={isHighContrast}>
+              <AppLayout>
                 <ProgressTracking isHighContrast={isHighContrast} />
               </AppLayout>
             } />
             <Route path="/settings" element={
-              <AppLayout isHighContrast={isHighContrast}>
+              <AppLayout>
                 <Settings isHighContrast={isHighContrast} />
               </AppLayout>
             } />
             <Route path="/support" element={
-              <AppLayout isHighContrast={isHighContrast}>
+              <AppLayout>
                 <Support isHighContrast={isHighContrast} />
               </AppLayout>
             } />
             <Route path="/billing" element={
-              <AppLayout isHighContrast={isHighContrast}>
+              <AppLayout>
                 <Billing isHighContrast={isHighContrast} />
               </AppLayout>
             } />
             <Route path="/error" element={
-              <AppLayout isHighContrast={isHighContrast}>
+              <AppLayout>
                 <ErrorPage isHighContrast={isHighContrast} />
               </AppLayout>
             } />
