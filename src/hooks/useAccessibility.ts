@@ -9,8 +9,10 @@ export const useAccessibility = () => {
     // Apply high contrast mode to document
     if (isHighContrast) {
       document.documentElement.setAttribute('data-high-contrast', 'true');
+      document.documentElement.classList.add('dark');
     } else {
       document.documentElement.removeAttribute('data-high-contrast');
+      document.documentElement.classList.remove('dark');
     }
   }, [isHighContrast]);
 

@@ -1,13 +1,13 @@
+
 import React from 'react';
 import { GameSelectionGrid } from '@/components/dashboard/GameSelectionGrid';
 import { ProgressSidebar } from '@/components/dashboard/ProgressSidebar';
 import { QuickActionsBar } from '@/components/dashboard/QuickActionsBar';
+import { useAccessibility } from '@/hooks/useAccessibility';
 
-interface DashboardProps {
-  isHighContrast: boolean;
-}
-
-export const Dashboard: React.FC<DashboardProps> = ({ isHighContrast }) => {
+export const Dashboard: React.FC = () => {
+  const { isHighContrast } = useAccessibility();
+  
   // Mock user data - in real app would come from context/API
   const userData = {
     name: 'Agnes',

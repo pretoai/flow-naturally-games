@@ -1,8 +1,8 @@
 
 import React from 'react';
 import { Button } from '@/components/ui/button';
-import { Home, BarChart3, Users, Settings, HelpCircle, Phone } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Home, BarChart3, Users, Settings, HelpCircle, Phone, LogOut } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 interface AppSidebarProps {
   isHighContrast: boolean;
@@ -10,6 +10,7 @@ interface AppSidebarProps {
 
 export const AppSidebar: React.FC<AppSidebarProps> = ({ isHighContrast }) => {
   const location = useLocation();
+  const navigate = useNavigate();
 
   const navItems = [
     { icon: Home, label: 'My Gaming Flow', path: '/dashboard' },
@@ -19,13 +20,18 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({ isHighContrast }) => {
     { icon: HelpCircle, label: 'Help', path: '/support' },
   ];
 
+  const handleLogout = () => {
+    console.log('User logged out');
+    navigate('/');
+  };
+
   return (
-    <aside className={`fixed left-0 top-0 h-full w-64 z-50 ${
+    <aside className={`fixed left-0 top-0 h-full w-64 z-50 flex flex-col ${
       isHighContrast 
         ? 'bg-black text-white border-white' 
         : 'bg-white text-gray-900 border-gray-200'
     } border-r shadow-lg`}>
-      <div className="p-6">
+      <div className="p-6 flex-1">
         {/* Logo */}
         <div className="flex items-center mb-8">
           <Link to="/dashboard">
@@ -66,6 +72,18 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({ isHighContrast }) => {
             Available 8AM-8PM EST
           </p>
         </div>
+      </div>
+
+      {/* Logout Button at Bottom */}
+      <div className="p-6 border-t">
+        <Button
+          variant="ghost"
+          onClick={handleLogout}
+          className="w-full justify-start min-h-[50px] text-lg px-4 text-red-600 hover:text-red-700 hover:bg-red-50"
+        >
+          <LogOut className="mr-3 h-5 w-5" />
+          Sign Out
+        </Button>
       </div>
     </aside>
   );

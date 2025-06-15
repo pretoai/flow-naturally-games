@@ -2,21 +2,18 @@
 import React from 'react';
 import { AppHeader } from '@/components/app/AppHeader';
 import { AppSidebar } from '@/components/app/AppSidebar';
+import { LoggedInFooter } from '@/components/layout/LoggedInFooter';
 import { useAccessibility } from '@/hooks/useAccessibility';
 
 interface AppLayoutProps {
   children: React.ReactNode;
-  isHighContrast?: boolean;
 }
 
-export const AppLayout: React.FC<AppLayoutProps> = ({ 
-  children, 
-  isHighContrast = false 
-}) => {
-  const { toggleHighContrast } = useAccessibility();
+export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
+  const { isHighContrast, toggleHighContrast } = useAccessibility();
 
   return (
-    <div className={`min-h-screen flex w-full ${
+    <div className={`min-h-screen flex flex-col w-full ${
       isHighContrast ? 'bg-black text-white' : 'bg-gray-50'
     }`}>
       <AppSidebar isHighContrast={isHighContrast} />
@@ -28,6 +25,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
         <main className="flex-1 pt-16 p-6">
           {children}
         </main>
+        <LoggedInFooter isHighContrast={isHighContrast} />
       </div>
     </div>
   );
