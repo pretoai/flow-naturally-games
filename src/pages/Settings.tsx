@@ -21,6 +21,26 @@ export const Settings: React.FC<SettingsProps> = ({ isHighContrast }) => {
   const [audioVolume, setAudioVolume] = useState([70]);
   const [soundEffects, setSoundEffects] = useState(true);
 
+  // Billing settings
+  const [autoRenew, setAutoRenew] = useState(true);
+  const [emailReceipts, setEmailReceipts] = useState(true);
+
+  // Privacy settings
+  const [dataSharing, setDataSharing] = useState(false);
+  const [analytics, setAnalytics] = useState(true);
+  const [marketing, setMarketing] = useState(false);
+
+  // Family settings
+  const [familySharing, setFamilySharing] = useState(true);
+  const [childProtection, setChildProtection] = useState(true);
+  const [familyProgress, setFamilyProgress] = useState(true);
+
+  // Notification settings
+  const [emailNotifications, setEmailNotifications] = useState(true);
+  const [progressReminders, setProgressReminders] = useState(true);
+  const [weeklyReports, setWeeklyReports] = useState(true);
+  const [familyActivity, setFamilyActivity] = useState(true);
+
   const renderPersonalInformation = () => (
     <Card>
       <CardHeader>
@@ -201,15 +221,270 @@ export const Settings: React.FC<SettingsProps> = ({ isHighContrast }) => {
     </Card>
   );
 
-  const renderPlaceholderSection = (title: string) => (
+  const renderBillingSettings = () => (
     <Card>
       <CardHeader>
-        <CardTitle className="text-2xl">{title}</CardTitle>
+        <CardTitle className="text-2xl">Billing & Subscription</CardTitle>
       </CardHeader>
-      <CardContent>
-        <p className="text-lg text-muted-foreground">
-          This section is coming soon in your next flow update.
-        </p>
+      <CardContent className="space-y-6">
+        <div className="p-4 border rounded-lg bg-blue-50">
+          <div className="flex justify-between items-center">
+            <div>
+              <h3 className="text-lg font-semibold">Basic Plan</h3>
+              <p className="text-sm text-muted-foreground">Monthly subscription</p>
+            </div>
+            <div className="text-right">
+              <div className="text-2xl font-bold">$9.99</div>
+              <div className="text-sm text-muted-foreground">per month</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="cardNumber" className="text-lg">Card Number</Label>
+          <Input 
+            id="cardNumber" 
+            placeholder="**** **** **** 1234" 
+            className="h-12 text-lg"
+            disabled
+          />
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <Label htmlFor="expiry" className="text-lg">Expiry Date</Label>
+            <Input 
+              id="expiry" 
+              placeholder="12/25" 
+              className="h-12 text-lg"
+              disabled
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="cvc" className="text-lg">CVC</Label>
+            <Input 
+              id="cvc" 
+              placeholder="***" 
+              className="h-12 text-lg"
+              disabled
+            />
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div>
+            <div className="text-lg font-medium">Auto-Renew</div>
+            <div className="text-sm text-muted-foreground">Automatically renew subscription</div>
+          </div>
+          <Switch checked={autoRenew} onCheckedChange={setAutoRenew} />
+        </div>
+
+        <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div>
+            <div className="text-lg font-medium">Email Receipts</div>
+            <div className="text-sm text-muted-foreground">Send billing receipts via email</div>
+          </div>
+          <Switch checked={emailReceipts} onCheckedChange={setEmailReceipts} />
+        </div>
+
+        <div className="flex gap-4">
+          <Button className="h-12 px-8 text-lg">Update Payment Method</Button>
+          <Button variant="outline" className="h-12 px-8 text-lg">Download Invoice</Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+
+  const renderPrivacySettings = () => (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-2xl">Privacy Settings</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div>
+            <div className="text-lg font-medium">Data Sharing</div>
+            <div className="text-sm text-muted-foreground">Share anonymized data for research</div>
+          </div>
+          <Switch checked={dataSharing} onCheckedChange={setDataSharing} />
+        </div>
+
+        <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div>
+            <div className="text-lg font-medium">Analytics</div>
+            <div className="text-sm text-muted-foreground">Help improve our services</div>
+          </div>
+          <Switch checked={analytics} onCheckedChange={setAnalytics} />
+        </div>
+
+        <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div>
+            <div className="text-lg font-medium">Marketing Communications</div>
+            <div className="text-sm text-muted-foreground">Receive promotional emails</div>
+          </div>
+          <Switch checked={marketing} onCheckedChange={setMarketing} />
+        </div>
+
+        <div className="p-4 border rounded-lg bg-gray-50">
+          <h3 className="text-lg font-semibold mb-2">Data Export</h3>
+          <p className="text-sm text-muted-foreground mb-4">
+            Download a copy of all your personal data and game progress.
+          </p>
+          <Button variant="outline" className="h-12 px-8 text-lg">Request Data Export</Button>
+        </div>
+
+        <div className="p-4 border rounded-lg bg-red-50 border-red-200">
+          <h3 className="text-lg font-semibold mb-2 text-red-800">Delete Account</h3>
+          <p className="text-sm text-red-600 mb-4">
+            Permanently delete your account and all associated data. This action cannot be undone.
+          </p>
+          <Button variant="destructive" className="h-12 px-8 text-lg">Delete Account</Button>
+        </div>
+
+        <div className="flex gap-4">
+          <Button className="h-12 px-8 text-lg">Save Privacy Settings</Button>
+          <Button variant="outline" className="h-12 px-8 text-lg">Reset to Default</Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+
+  const renderFamilySettings = () => (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-2xl">Family Flow Settings</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <div className="p-4 border rounded-lg bg-blue-50">
+          <h3 className="text-lg font-semibold mb-2">Miller Family</h3>
+          <p className="text-sm text-muted-foreground">3 active members</p>
+        </div>
+
+        <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div>
+            <div className="text-lg font-medium">Family Sharing</div>
+            <div className="text-sm text-muted-foreground">Allow family members to see each other's progress</div>
+          </div>
+          <Switch checked={familySharing} onCheckedChange={setFamilySharing} />
+        </div>
+
+        <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div>
+            <div className="text-lg font-medium">Child Protection</div>
+            <div className="text-sm text-muted-foreground">Enable safe gaming environment for children</div>
+          </div>
+          <Switch checked={childProtection} onCheckedChange={setChildProtection} />
+        </div>
+
+        <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div>
+            <div className="text-lg font-medium">Family Progress Sharing</div>
+            <div className="text-sm text-muted-foreground">Share achievements and milestones</div>
+          </div>
+          <Switch checked={familyProgress} onCheckedChange={setFamilyProgress} />
+        </div>
+
+        <div className="space-y-4">
+          <h3 className="text-lg font-semibold">Family Members</h3>
+          <div className="space-y-2">
+            <div className="flex items-center justify-between p-3 border rounded-lg">
+              <div>
+                <div className="font-medium">Agnes Miller</div>
+                <div className="text-sm text-muted-foreground">Administrator</div>
+              </div>
+              <span className="text-sm text-green-600">Active</span>
+            </div>
+            <div className="flex items-center justify-between p-3 border rounded-lg">
+              <div>
+                <div className="font-medium">Sarah Miller</div>
+                <div className="text-sm text-muted-foreground">Member</div>
+              </div>
+              <span className="text-sm text-green-600">Active</span>
+            </div>
+            <div className="flex items-center justify-between p-3 border rounded-lg">
+              <div>
+                <div className="font-medium">Tom Miller</div>
+                <div className="text-sm text-muted-foreground">Member</div>
+              </div>
+              <span className="text-sm text-gray-500">Offline</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex gap-4">
+          <Button className="h-12 px-8 text-lg">Invite Family Member</Button>
+          <Button variant="outline" className="h-12 px-8 text-lg">Manage Permissions</Button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+
+  const renderNotificationSettings = () => (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-2xl">Notification Preferences</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-6">
+        <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div>
+            <div className="text-lg font-medium">Email Notifications</div>
+            <div className="text-sm text-muted-foreground">Receive notifications via email</div>
+          </div>
+          <Switch checked={emailNotifications} onCheckedChange={setEmailNotifications} />
+        </div>
+
+        <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div>
+            <div className="text-lg font-medium">Progress Reminders</div>
+            <div className="text-sm text-muted-foreground">Daily reminders to complete your flow</div>
+          </div>
+          <Switch checked={progressReminders} onCheckedChange={setProgressReminders} />
+        </div>
+
+        <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div>
+            <div className="text-lg font-medium">Weekly Reports</div>
+            <div className="text-sm text-muted-foreground">Summary of your weekly progress</div>
+          </div>
+          <Switch checked={weeklyReports} onCheckedChange={setWeeklyReports} />
+        </div>
+
+        <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div>
+            <div className="text-lg font-medium">Family Activity</div>
+            <div className="text-sm text-muted-foreground">Notifications about family member activities</div>
+          </div>
+          <Switch checked={familyActivity} onCheckedChange={setFamilyActivity} />
+        </div>
+
+        <div className="space-y-4">
+          <h3 className="text-lg font-semibold">Notification Schedule</h3>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="startTime" className="text-lg">Start Time</Label>
+              <Input 
+                id="startTime" 
+                type="time"
+                defaultValue="09:00"
+                className="h-12 text-lg"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="endTime" className="text-lg">End Time</Label>
+              <Input 
+                id="endTime" 
+                type="time"
+                defaultValue="21:00"
+                className="h-12 text-lg"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="flex gap-4">
+          <Button className="h-12 px-8 text-lg">Save Notification Settings</Button>
+          <Button variant="outline" className="h-12 px-8 text-lg">Test Notifications</Button>
+        </div>
       </CardContent>
     </Card>
   );
@@ -269,19 +544,19 @@ export const Settings: React.FC<SettingsProps> = ({ isHighContrast }) => {
             </TabsContent>
 
             <TabsContent value="billing" className="mt-6">
-              {renderPlaceholderSection('Billing & Subscription')}
+              {renderBillingSettings()}
             </TabsContent>
 
             <TabsContent value="privacy" className="mt-6">
-              {renderPlaceholderSection('Privacy Settings')}
+              {renderPrivacySettings()}
             </TabsContent>
 
             <TabsContent value="family" className="mt-6">
-              {renderPlaceholderSection('Family Flow')}
+              {renderFamilySettings()}
             </TabsContent>
 
             <TabsContent value="notifications" className="mt-6">
-              {renderPlaceholderSection('Notifications')}
+              {renderNotificationSettings()}
             </TabsContent>
           </Tabs>
         </div>
