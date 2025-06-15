@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { GameSelectionGrid } from '@/components/dashboard/GameSelectionGrid';
 import { ProgressSidebar } from '@/components/dashboard/ProgressSidebar';
@@ -20,22 +19,19 @@ export const Dashboard: React.FC<DashboardProps> = ({ isHighContrast }) => {
   };
 
   return (
-    <div className="flex flex-col h-full">
-      {/* Main content area */}
-      <div className="flex flex-1 gap-6 overflow-hidden">
-        {/* Game Selection Grid - Main content */}
-        <div className="flex-1 min-w-0">
-          <GameSelectionGrid isHighContrast={isHighContrast} />
-        </div>
-        
-        {/* Progress Sidebar */}
-        <div className="w-80 flex-shrink-0">
-          <ProgressSidebar userData={userData} isHighContrast={isHighContrast} />
-        </div>
+    <div className="flex flex-col h-full space-y-6">
+      {/* Game Selection Grid - Main content */}
+      <div className="flex-shrink-0">
+        <GameSelectionGrid isHighContrast={isHighContrast} />
+      </div>
+      
+      {/* Progress Sidebar - Now below games */}
+      <div className="flex-shrink-0">
+        <ProgressSidebar userData={userData} isHighContrast={isHighContrast} />
       </div>
       
       {/* Quick Actions Bar - Fixed at bottom */}
-      <div className="mt-6">
+      <div className="mt-auto">
         <QuickActionsBar isHighContrast={isHighContrast} />
       </div>
     </div>
