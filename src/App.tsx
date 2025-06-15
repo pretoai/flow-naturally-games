@@ -58,6 +58,11 @@ const App = () => {
                 <Dashboard isHighContrast={isHighContrast} />
               </AppLayout>
             } />
+            <Route path="/family" element={
+              <AppLayout isHighContrast={isHighContrast}>
+                <Family isHighContrast={isHighContrast} />
+              </AppLayout>
+            } />
             <Route path="/progress" element={
               <AppLayout isHighContrast={isHighContrast}>
                 <ProgressTracking isHighContrast={isHighContrast} />
