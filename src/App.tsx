@@ -13,6 +13,7 @@ import { useState } from "react";
 import { Landing } from "./pages/Landing";
 import { Register } from "./pages/Register";
 import { SignIn } from "./pages/SignIn";
+import { Dashboard } from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -47,6 +48,7 @@ const App = () => {
                 <Route path="/" element={<Landing isHighContrast={isHighContrast} />} />
                 <Route path="/register" element={<Register isHighContrast={isHighContrast} />} />
                 <Route path="/signin" element={<SignIn isHighContrast={isHighContrast} />} />
+                <Route path="/dashboard" element={<Dashboard isHighContrast={isHighContrast} />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
