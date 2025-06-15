@@ -15,13 +15,11 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
 }) => {
   const handleNotificationsClick = () => {
     console.log('Notifications clicked');
-    // TODO: Implement notifications functionality
     alert('Notifications feature coming soon!');
   };
 
   const handleUserMenuClick = () => {
     console.log('User menu clicked');
-    // TODO: Implement user menu functionality
     alert('User menu feature coming soon!');
   };
 
@@ -53,25 +51,27 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             onToggle={handleContrastToggle}
           />
           
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            className="min-h-[44px] min-w-[44px] cursor-pointer"
+          <button 
+            className={`min-h-[44px] min-w-[44px] cursor-pointer rounded-md p-2 transition-colors hover:bg-accent hover:text-accent-foreground flex items-center justify-center ${
+              isHighContrast ? 'text-white hover:bg-gray-800' : 'text-gray-900 hover:bg-gray-100'
+            }`}
             aria-label="View notifications"
             onClick={handleNotificationsClick}
+            type="button"
           >
             <Bell className="h-5 w-5" />
-          </Button>
+          </button>
           
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            className="min-h-[44px] min-w-[44px] cursor-pointer"
+          <button 
+            className={`min-h-[44px] min-w-[44px] cursor-pointer rounded-md p-2 transition-colors hover:bg-accent hover:text-accent-foreground flex items-center justify-center ${
+              isHighContrast ? 'text-white hover:bg-gray-800' : 'text-gray-900 hover:bg-gray-100'
+            }`}
             aria-label="User account menu"
             onClick={handleUserMenuClick}
+            type="button"
           >
             <User className="h-5 w-5" />
-          </Button>
+          </button>
         </div>
       </div>
     </header>

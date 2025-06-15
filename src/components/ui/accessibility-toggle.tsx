@@ -1,6 +1,5 @@
 
 import React from 'react';
-import { Button } from '@/components/ui/button';
 import { Contrast } from 'lucide-react';
 
 interface AccessibilityToggleProps {
@@ -18,14 +17,15 @@ export const AccessibilityToggle: React.FC<AccessibilityToggleProps> = ({
   };
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
+    <button
+      className={`min-h-[44px] min-w-[44px] cursor-pointer rounded-md p-2 transition-colors hover:bg-accent hover:text-accent-foreground flex items-center justify-center ${
+        isHighContrast ? 'text-white hover:bg-gray-800' : 'text-gray-900 hover:bg-gray-100'
+      }`}
       onClick={handleClick}
-      className="min-h-[44px] min-w-[44px] cursor-pointer"
       aria-label={`${isHighContrast ? 'Disable' : 'Enable'} high contrast mode`}
+      type="button"
     >
       <Contrast className={`h-5 w-5 ${isHighContrast ? 'text-white' : ''}`} />
-    </Button>
+    </button>
   );
 };
