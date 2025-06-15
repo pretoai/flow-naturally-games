@@ -3,15 +3,16 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { AccessibilityToggle } from '@/components/ui/accessibility-toggle';
 import { User, Bell } from 'lucide-react';
-import { useAccessibility } from '@/hooks/useAccessibility';
 
 interface AppHeaderProps {
   isHighContrast: boolean;
+  onToggleContrast: () => void;
 }
 
-export const AppHeader: React.FC<AppHeaderProps> = ({ isHighContrast }) => {
-  const { toggleHighContrast } = useAccessibility();
-
+export const AppHeader: React.FC<AppHeaderProps> = ({ 
+  isHighContrast, 
+  onToggleContrast 
+}) => {
   return (
     <header className={`fixed top-0 right-0 left-64 z-40 h-16 ${
       isHighContrast 
@@ -32,14 +33,24 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ isHighContrast }) => {
           
           <AccessibilityToggle
             isHighContrast={isHighContrast}
-            onToggle={toggleHighContrast}
+            onToggle={onToggleContrast}
           />
           
-          <Button variant="ghost" size="icon" className="min-h-[44px] min-w-[44px]">
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            className="min-h-[44px] min-w-[44px]"
+            aria-label="View notifications"
+          >
             <Bell className="h-5 w-5" />
           </Button>
           
-          <Button variant="ghost" size="icon" className="min-h-[44px] min-w-[44px]">
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            className="min-h-[44px] min-w-[44px]"
+            aria-label="User account menu"
+          >
             <User className="h-5 w-5" />
           </Button>
         </div>
