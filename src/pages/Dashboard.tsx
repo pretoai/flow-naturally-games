@@ -3,7 +3,6 @@ import React from 'react';
 import { GameSelectionGrid } from '@/components/dashboard/GameSelectionGrid';
 import { ProgressSidebar } from '@/components/dashboard/ProgressSidebar';
 import { QuickActionsBar } from '@/components/dashboard/QuickActionsBar';
-import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 
 interface DashboardProps {
   isHighContrast: boolean;
@@ -21,21 +20,15 @@ export const Dashboard: React.FC<DashboardProps> = ({ isHighContrast }) => {
   };
 
   return (
-    <div className={`min-h-screen ${isHighContrast ? 'bg-black text-white' : 'bg-gray-50'}`}>
-      {/* Top Navigation Bar */}
-      <DashboardHeader userData={userData} isHighContrast={isHighContrast} />
+    <div className="flex flex-col lg:flex-row gap-6">
+      {/* Game Selection Grid - Main content */}
+      <div className="flex-1">
+        <GameSelectionGrid isHighContrast={isHighContrast} />
+      </div>
       
-      {/* Main Content Area */}
-      <div className="flex flex-col lg:flex-row gap-6 p-6 pt-8 max-w-7xl mx-auto">
-        {/* Game Selection Grid - Main content */}
-        <div className="flex-1">
-          <GameSelectionGrid isHighContrast={isHighContrast} />
-        </div>
-        
-        {/* Progress Sidebar */}
-        <div className="lg:w-[300px]">
-          <ProgressSidebar userData={userData} isHighContrast={isHighContrast} />
-        </div>
+      {/* Progress Sidebar */}
+      <div className="lg:w-[300px]">
+        <ProgressSidebar userData={userData} isHighContrast={isHighContrast} />
       </div>
       
       {/* Quick Actions Bar */}

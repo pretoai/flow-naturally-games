@@ -1,0 +1,28 @@
+
+import React from 'react';
+import { AppHeader } from '@/components/app/AppHeader';
+import { AppSidebar } from '@/components/app/AppSidebar';
+
+interface AppLayoutProps {
+  children: React.ReactNode;
+  isHighContrast?: boolean;
+}
+
+export const AppLayout: React.FC<AppLayoutProps> = ({ 
+  children, 
+  isHighContrast = false 
+}) => {
+  return (
+    <div className={`min-h-screen flex ${
+      isHighContrast ? 'bg-black text-white' : 'bg-gray-50'
+    }`}>
+      <AppSidebar isHighContrast={isHighContrast} />
+      <div className="flex-1 ml-64">
+        <AppHeader isHighContrast={isHighContrast} />
+        <main className="pt-16 p-6">
+          {children}
+        </main>
+      </div>
+    </div>
+  );
+};

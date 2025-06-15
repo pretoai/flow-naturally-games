@@ -4,8 +4,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
+import { MarketingLayout } from "@/layouts/MarketingLayout";
+import { AppLayout } from "@/layouts/AppLayout";
 import { useAccessibility } from "@/hooks/useAccessibility";
 import { useState } from "react";
 
@@ -24,13 +24,8 @@ import NotFound from "./pages/NotFound";
 const queryClient = new QueryClient();
 
 const App = () => {
-  const { isHighContrast, toggleHighContrast } = useAccessibility();
+  const { isHighContrast } = useAccessibility();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-
-  const handleSignOut = () => {
-    setIsAuthenticated(false);
-    console.log('User signed out');
-  };
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -38,34 +33,59 @@ const App = () => {
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <div className={`min-h-screen flex flex-col ${
-            isHighContrast ? 'bg-black text-white' : 'bg-white text-gray-900'
-          }`}>
-            <Header
-              isHighContrast={isHighContrast}
-              onToggleContrast={toggleHighContrast}
-              isAuthenticated={isAuthenticated}
-              onSignOut={handleSignOut}
-            />
+          <Routes>
+            {/* Marketing Site Routes - Use MarketingLayout */}
+            <Route path="/" element={
+              <MarketingLayout isHighContrast={isHighContrast}>
+                <Landing isHighContrast={isHighContrast} />
+              </MarketingLayout>
+            } />
+            <Route path="/register" element={
+              <MarketingLayout isHighContrast={isHighContrast}>
+                <Register isHighContrast={isHighContrast} />
+              </MarketingLayout>
+            } />
+            <Route path="/signin" element={
+              <MarketingLayout isHighContrast={isHighContrast}>
+                <SignIn isHighContrast={isHighContrast} />
+              </MarketingLayout>
+            } />
+
+            {/* App Routes - Use AppLayout */}
+            <Route path="/dashboard" element={
+              <AppLayout isHighContrast={isHighContrast}>
+                <Dashboard isHighContrast={isHighContrast} />
+              </AppLayout>
+            } />
+            <Route path="/progress" element={
+              <AppLayout isHighContrast={isHighContrast}>
+                <ProgressTracking isHighContrast={isHighContrast} />
+              </AppLayout>
+            } />
+            <Route path="/settings" element={
+              <AppLayout isHighContrast={isHighContrast}>
+                <Settings isHighContrast={isHighContrast} />
+              </AppLayout>
+            } />
+            <Route path="/support" element={
+              <AppLayout isHighContrast={isHighContrast}>
+                <Support isHighContrast={isHighContrast} />
+              </AppLayout>
+            } />
+            <Route path="/billing" element={
+              <AppLayout isHighContrast={isHighContrast}>
+                <Billing isHighContrast={isHighContrast} />
+              </AppLayout>
+            } />
+            <Route path="/error" element={
+              <AppLayout isHighContrast={isHighContrast}>
+                <ErrorPage isHighContrast={isHighContrast} />
+              </AppLayout>
+            } />
             
-            <main className="flex-1">
-              <Routes>
-                <Route path="/" element={<Landing isHighContrast={isHighContrast} />} />
-                <Route path="/register" element={<Register isHighContrast={isHighContrast} />} />
-                <Route path="/signin" element={<SignIn isHighContrast={isHighContrast} />} />
-                <Route path="/dashboard" element={<Dashboard isHighContrast={isHighContrast} />} />
-                <Route path="/billing" element={<Billing isHighContrast={isHighContrast} />} />
-                <Route path="/settings" element={<Settings isHighContrast={isHighContrast} />} />
-                <Route path="/support" element={<Support isHighContrast={isHighContrast} />} />
-                <Route path="/progress" element={<ProgressTracking isHighContrast={isHighContrast} />} />
-                <Route path="/error" element={<ErrorPage isHighContrast={isHighContrast} />} />
-                {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </main>
-            
-            <Footer isHighContrast={isHighContrast} />
-          </div>
+            {/* Catch-all route */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
