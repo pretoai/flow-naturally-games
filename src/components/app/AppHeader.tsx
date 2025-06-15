@@ -16,11 +16,18 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   const handleNotificationsClick = () => {
     console.log('Notifications clicked');
     // TODO: Implement notifications functionality
+    alert('Notifications feature coming soon!');
   };
 
   const handleUserMenuClick = () => {
     console.log('User menu clicked');
     // TODO: Implement user menu functionality
+    alert('User menu feature coming soon!');
+  };
+
+  const handleContrastToggle = () => {
+    console.log('High contrast toggled');
+    onToggleContrast();
   };
 
   return (
@@ -43,13 +50,13 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           
           <AccessibilityToggle
             isHighContrast={isHighContrast}
-            onToggle={onToggleContrast}
+            onToggle={handleContrastToggle}
           />
           
           <Button 
             variant="ghost" 
             size="icon" 
-            className="min-h-[44px] min-w-[44px]"
+            className="min-h-[44px] min-w-[44px] cursor-pointer"
             aria-label="View notifications"
             onClick={handleNotificationsClick}
           >
@@ -59,7 +66,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           <Button 
             variant="ghost" 
             size="icon" 
-            className="min-h-[44px] min-w-[44px]"
+            className="min-h-[44px] min-w-[44px] cursor-pointer"
             aria-label="User account menu"
             onClick={handleUserMenuClick}
           >
