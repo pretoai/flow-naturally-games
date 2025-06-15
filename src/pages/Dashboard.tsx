@@ -20,19 +20,24 @@ export const Dashboard: React.FC<DashboardProps> = ({ isHighContrast }) => {
   };
 
   return (
-    <div className="flex flex-col lg:flex-row gap-6">
-      {/* Game Selection Grid - Main content */}
-      <div className="flex-1">
-        <GameSelectionGrid isHighContrast={isHighContrast} />
+    <div className="min-h-screen flex flex-col">
+      {/* Main content area */}
+      <div className="flex-1 flex gap-6 mb-6">
+        {/* Game Selection Grid - Main content */}
+        <div className="flex-1">
+          <GameSelectionGrid isHighContrast={isHighContrast} />
+        </div>
+        
+        {/* Progress Sidebar */}
+        <div className="w-[300px] flex-shrink-0">
+          <ProgressSidebar userData={userData} isHighContrast={isHighContrast} />
+        </div>
       </div>
       
-      {/* Progress Sidebar */}
-      <div className="lg:w-[300px]">
-        <ProgressSidebar userData={userData} isHighContrast={isHighContrast} />
+      {/* Quick Actions Bar - Fixed at bottom */}
+      <div className="mt-auto">
+        <QuickActionsBar isHighContrast={isHighContrast} />
       </div>
-      
-      {/* Quick Actions Bar */}
-      <QuickActionsBar isHighContrast={isHighContrast} />
     </div>
   );
 };

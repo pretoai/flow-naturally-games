@@ -13,13 +13,13 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
   isHighContrast = false 
 }) => {
   return (
-    <div className={`min-h-screen flex ${
+    <div className={`min-h-screen flex w-full ${
       isHighContrast ? 'bg-black text-white' : 'bg-gray-50'
     }`}>
       <AppSidebar isHighContrast={isHighContrast} />
-      <div className="flex-1 ml-64">
+      <div className="flex-1 ml-64 flex flex-col">
         <AppHeader isHighContrast={isHighContrast} />
-        <main className="pt-16 p-6">
+        <main className="flex-1 pt-16 p-6">
           {children}
         </main>
       </div>

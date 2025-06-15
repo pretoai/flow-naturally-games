@@ -10,12 +10,12 @@ interface QuickActionsBarProps {
 
 export const QuickActionsBar: React.FC<QuickActionsBarProps> = ({ isHighContrast }) => {
   return (
-    <div className={`h-[80px] border-t-2 mt-auto ${
+    <div className={`border-t-2 py-4 ${
       isHighContrast 
         ? 'bg-black text-white border-white' 
         : 'bg-white text-gray-900 border-gray-200'
     }`}>
-      <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-center">
+      <div className="max-w-7xl mx-auto px-6">
         <div className="flex flex-wrap justify-center gap-4">
           <Link to="/settings">
             <Button 
@@ -37,7 +37,7 @@ export const QuickActionsBar: React.FC<QuickActionsBarProps> = ({ isHighContrast
             </Button>
           </Link>
           
-          <Link to="/help">
+          <Link to="/support">
             <Button 
               variant="outline" 
               className="min-h-[44px] text-lg px-6 flex items-center gap-2"
