@@ -14,6 +14,7 @@ import { Landing } from "./pages/Landing";
 import { Register } from "./pages/Register";
 import { SignIn } from "./pages/SignIn";
 import { Dashboard } from "./pages/Dashboard";
+import { Family } from "./pages/Family";
 import { Billing } from "./pages/Billing";
 import { ErrorPage } from "./pages/ErrorPage";
 import { Settings } from "./pages/Settings";
