@@ -6,37 +6,20 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Slider } from '@/components/ui/slider';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { User, Lock, Sliders, CreditCard, Shield, Users, Bell } from 'lucide-react';
 
 interface SettingsProps {
   isHighContrast: boolean;
 }
 
-type SettingsSection = 'personal' | 'security' | 'preferences' | 'billing' | 'privacy' | 'family' | 'notifications';
-
 export const Settings: React.FC<SettingsProps> = ({ isHighContrast }) => {
-  const [activeSection, setActiveSection] = useState<SettingsSection>('personal');
   const [fontSize, setFontSize] = useState([16]);
   const [highContrast, setHighContrast] = useState(isHighContrast);
   const [largeTargets, setLargeTargets] = useState(true);
   const [smoothAnimations, setSmoothAnimations] = useState(true);
   const [audioVolume, setAudioVolume] = useState([70]);
   const [soundEffects, setSoundEffects] = useState(true);
-
-  const settingSections = [
-    { id: 'personal' as SettingsSection, label: 'Personal Information', icon: User },
-    { id: 'security' as SettingsSection, label: 'Password & Security', icon: Lock },
-    { id: 'preferences' as SettingsSection, label: 'Flow Preferences', icon: Sliders },
-    { id: 'billing' as SettingsSection, label: 'Billing & Subscription', icon: CreditCard },
-    { id: 'privacy' as SettingsSection, label: 'Privacy Settings', icon: Shield },
-    { id: 'family' as SettingsSection, label: 'Family Flow', icon: Users },
-    { id: 'notifications' as SettingsSection, label: 'Notifications', icon: Bell },
-  ];
-
-  const getSectionTitle = () => {
-    const section = settingSections.find(s => s.id === activeSection);
-    return section?.label || 'Settings';
-  };
 
   const renderPersonalInformation = () => (
     <Card>
@@ -231,27 +214,6 @@ export const Settings: React.FC<SettingsProps> = ({ isHighContrast }) => {
     </Card>
   );
 
-  const renderMainContent = () => {
-    switch (activeSection) {
-      case 'personal':
-        return renderPersonalInformation();
-      case 'security':
-        return renderPasswordSecurity();
-      case 'preferences':
-        return renderFlowPreferences();
-      case 'billing':
-        return renderPlaceholderSection('Billing & Subscription');
-      case 'privacy':
-        return renderPlaceholderSection('Privacy Settings');
-      case 'family':
-        return renderPlaceholderSection('Family Flow');
-      case 'notifications':
-        return renderPlaceholderSection('Notifications');
-      default:
-        return renderPersonalInformation();
-    }
-  };
-
   return (
     <div className={`min-h-screen ${isHighContrast ? 'bg-black text-white' : 'bg-gray-50'}`}>
       <div className="max-w-4xl mx-auto p-6">
@@ -261,41 +223,67 @@ export const Settings: React.FC<SettingsProps> = ({ isHighContrast }) => {
             <h1 className="text-3xl font-bold">Settings</h1>
           </div>
 
-          {/* Navigation Menu */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-xl">Settings Categories</CardTitle>
-            </CardHeader>
-            <CardContent className="p-0">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1 p-4">
-                {settingSections.map((section) => {
-                  const Icon = section.icon;
-                  return (
-                    <button
-                      key={section.id}
-                      onClick={() => setActiveSection(section.id)}
-                      className={`flex items-center gap-3 px-4 py-3 text-left text-lg hover:bg-accent hover:text-accent-foreground transition-colors rounded-md ${
-                        activeSection === section.id 
-                          ? 'bg-accent text-accent-foreground font-medium' 
-                          : ''
-                      }`}
-                    >
-                      <Icon className="h-5 w-5" />
-                      {section.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </CardContent>
-          </Card>
+          {/* Tabs Navigation */}
+          <Tabs defaultValue="personal" className="w-full">
+            <TabsList className="grid w-full grid-cols-3 lg:grid-cols-7 h-auto p-1">
+              <TabsTrigger value="personal" className="flex items-center gap-2 px-2 py-3 text-sm">
+                <User className="h-4 w-4" />
+                <span className="hidden sm:inline">Personal</span>
+              </TabsTrigger>
+              <TabsTrigger value="security" className="flex items-center gap-2 px-2 py-3 text-sm">
+                <Lock className="h-4 w-4" />
+                <span className="hidden sm:inline">Security</span>
+              </TabsTrigger>
+              <TabsTrigger value="preferences" className="flex items-center gap-2 px-2 py-3 text-sm">
+                <Sliders className="h-4 w-4" />
+                <span className="hidden sm:inline">Preferences</span>
+              </TabsTrigger>
+              <TabsTrigger value="billing" className="flex items-center gap-2 px-2 py-3 text-sm">
+                <CreditCard className="h-4 w-4" />
+                <span className="hidden sm:inline">Billing</span>
+              </TabsTrigger>
+              <TabsTrigger value="privacy" className="flex items-center gap-2 px-2 py-3 text-sm">
+                <Shield className="h-4 w-4" />
+                <span className="hidden sm:inline">Privacy</span>
+              </TabsTrigger>
+              <TabsTrigger value="family" className="flex items-center gap-2 px-2 py-3 text-sm">
+                <Users className="h-4 w-4" />
+                <span className="hidden sm:inline">Family</span>
+              </TabsTrigger>
+              <TabsTrigger value="notifications" className="flex items-center gap-2 px-2 py-3 text-sm">
+                <Bell className="h-4 w-4" />
+                <span className="hidden sm:inline">Notifications</span>
+              </TabsTrigger>
+            </TabsList>
 
-          {/* Main Content Area */}
-          <div>
-            <div className="mb-6">
-              <h2 className="text-2xl font-semibold">{getSectionTitle()}</h2>
-            </div>
-            {renderMainContent()}
-          </div>
+            <TabsContent value="personal" className="mt-6">
+              {renderPersonalInformation()}
+            </TabsContent>
+
+            <TabsContent value="security" className="mt-6">
+              {renderPasswordSecurity()}
+            </TabsContent>
+
+            <TabsContent value="preferences" className="mt-6">
+              {renderFlowPreferences()}
+            </TabsContent>
+
+            <TabsContent value="billing" className="mt-6">
+              {renderPlaceholderSection('Billing & Subscription')}
+            </TabsContent>
+
+            <TabsContent value="privacy" className="mt-6">
+              {renderPlaceholderSection('Privacy Settings')}
+            </TabsContent>
+
+            <TabsContent value="family" className="mt-6">
+              {renderPlaceholderSection('Family Flow')}
+            </TabsContent>
+
+            <TabsContent value="notifications" className="mt-6">
+              {renderPlaceholderSection('Notifications')}
+            </TabsContent>
+          </Tabs>
         </div>
       </div>
     </div>
