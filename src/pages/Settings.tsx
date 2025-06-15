@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -8,6 +7,7 @@ import { Switch } from '@/components/ui/switch';
 import { Slider } from '@/components/ui/slider';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { User, Lock, Sliders, CreditCard, Shield, Users, Bell } from 'lucide-react';
+import { AddFamilyMemberDialog } from '@/components/family/AddFamilyMemberDialog';
 
 interface SettingsProps {
   isHighContrast: boolean;
@@ -34,12 +34,27 @@ export const Settings: React.FC<SettingsProps> = ({ isHighContrast }) => {
   const [familySharing, setFamilySharing] = useState(true);
   const [childProtection, setChildProtection] = useState(true);
   const [familyProgress, setFamilyProgress] = useState(true);
+  const [familyMembers, setFamilyMembers] = useState([
+    { id: 1, name: 'Agnes Miller', role: 'Administrator', status: 'Active' },
+    { id: 2, name: 'Sarah Miller', role: 'Member', status: 'Active' },
+    { id: 3, name: 'Tom Miller', role: 'Member', status: 'Offline' }
+  ]);
 
   // Notification settings
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [progressReminders, setProgressReminders] = useState(true);
   const [weeklyReports, setWeeklyReports] = useState(true);
   const [familyActivity, setFamilyActivity] = useState(true);
+
+  const handleAddFamilyMember = (newMember: any) => {
+    const memberWithId = {
+      ...newMember,
+      id: Date.now(),
+      status: 'Active'
+    };
+    setFamilyMembers(prev => [...prev, memberWithId]);
+    console.log('Added new family member:', memberWithId);
+  };
 
   const renderPersonalInformation = () => (
     <Card>
@@ -357,7 +372,7 @@ export const Settings: React.FC<SettingsProps> = ({ isHighContrast }) => {
       <CardContent className="space-y-6">
         <div className="p-4 border rounded-lg bg-blue-50">
           <h3 className="text-lg font-semibold mb-2">Miller Family</h3>
-          <p className="text-sm text-muted-foreground">3 active members</p>
+          <p className="text-sm text-muted-foreground">{familyMembers.length} active members</p>
         </div>
 
         <div className="flex items-center justify-between p-4 border rounded-lg">
@@ -387,32 +402,22 @@ export const Settings: React.FC<SettingsProps> = ({ isHighContrast }) => {
         <div className="space-y-4">
           <h3 className="text-lg font-semibold">Family Members</h3>
           <div className="space-y-2">
-            <div className="flex items-center justify-between p-3 border rounded-lg">
-              <div>
-                <div className="font-medium">Agnes Miller</div>
-                <div className="text-sm text-muted-foreground">Administrator</div>
+            {familyMembers.map((member) => (
+              <div key={member.id} className="flex items-center justify-between p-3 border rounded-lg">
+                <div>
+                  <div className="font-medium">{member.name}</div>
+                  <div className="text-sm text-muted-foreground">{member.role}</div>
+                </div>
+                <span className={`text-sm ${member.status === 'Active' ? 'text-green-600' : 'text-gray-500'}`}>
+                  {member.status}
+                </span>
               </div>
-              <span className="text-sm text-green-600">Active</span>
-            </div>
-            <div className="flex items-center justify-between p-3 border rounded-lg">
-              <div>
-                <div className="font-medium">Sarah Miller</div>
-                <div className="text-sm text-muted-foreground">Member</div>
-              </div>
-              <span className="text-sm text-green-600">Active</span>
-            </div>
-            <div className="flex items-center justify-between p-3 border rounded-lg">
-              <div>
-                <div className="font-medium">Tom Miller</div>
-                <div className="text-sm text-muted-foreground">Member</div>
-              </div>
-              <span className="text-sm text-gray-500">Offline</span>
-            </div>
+            ))}
           </div>
         </div>
 
         <div className="flex gap-4">
-          <Button className="h-12 px-8 text-lg">Invite Family Member</Button>
+          <AddFamilyMemberDialog onAddMember={handleAddFamilyMember} />
           <Button variant="outline" className="h-12 px-8 text-lg">Manage Permissions</Button>
         </div>
       </CardContent>
