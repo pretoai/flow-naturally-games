@@ -2,7 +2,7 @@
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { TrustBadges } from '@/components/common/TrustBadges';
-import { Play, Users, Brain, CheckCircle, ArrowRight } from 'lucide-react';
+import { Play, Users, Brain, CheckCircle, ArrowRight, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 interface LandingProps {
