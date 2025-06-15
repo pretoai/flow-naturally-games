@@ -49,14 +49,14 @@ export const Family: React.FC<FamilyProps> = ({ isHighContrast }) => {
     }
   ]);
 
-  const familyActivities = [
+  const [familyActivities, setFamilyActivities] = useState([
     { date: 'Today', activity: 'Sarah completed Memory Flow', time: '2 hours ago' },
     { date: 'Today', activity: 'Agnes achieved 5-day streak!', time: '4 hours ago' },
     { date: 'Yesterday', activity: 'Mike started Focus Training', time: '1 day ago' },
     { date: 'Yesterday', activity: 'Family challenge completed', time: '1 day ago' }
-  ];
+  ]);
 
-  const familyChallenges = [
+  const [familyChallenges, setFamilyChallenges] = useState([
     {
       id: '1',
       title: 'Weekly Memory Challenge',
@@ -66,7 +66,11 @@ export const Family: React.FC<FamilyProps> = ({ isHighContrast }) => {
       status: '3 days left',
       timeLeft: '3 days left',
       progressPercentage: 70,
-      color: 'green'
+      color: 'green',
+      isCompleted: false,
+      participants: ['1', '2'],
+      createdAt: new Date(),
+      expiresAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000)
     },
     {
       id: '2',
@@ -77,9 +81,15 @@ export const Family: React.FC<FamilyProps> = ({ isHighContrast }) => {
       status: 'In progress',
       timeLeft: 'In progress',
       progressPercentage: 67,
-      color: 'orange'
+      color: 'orange',
+      isCompleted: false,
+      participants: ['1', '2', '3'],
+      createdAt: new Date(),
+      expiresAt: new Date(Date.now() + 1 * 24 * 60 * 60 * 1000)
     }
-  ];
+  ]);
+
+  const currentUserId = '1'; // Agnes is the current user
 
   const handleAddMember = (newMember: any) => {
     setFamilyMembers([...familyMembers, newMember]);
@@ -95,6 +105,114 @@ export const Family: React.FC<FamilyProps> = ({ isHighContrast }) => {
       title: "Settings saved!",
       description: "Your family settings have been updated.",
     });
+  };
+
+  const handleCreateChallenge = (challengeData: {
+    title: string;
+    description: string;
+    total: number;
+    duration: number;
+  }) => {
+    const newChallenge = {
+      id: Date.now().toString(),
+      title: challengeData.title,
+      description: challengeData.description,
+      progress: 0,
+      total: challengeData.total,
+      status: 'Just started',
+      timeLeft: `${challengeData.duration} days left`,
+      progressPercentage: 0,
+      color: 'orange',
+      isCompleted: false,
+      participants: [],
+      createdAt: new Date(),
+      expiresAt: new Date(Date.now() + challengeData.duration * 24 * 60 * 60 * 1000)
+    };
+
+    setFamilyChallenges([...familyChallenges, newChallenge]);
+    setFamilyActivities([
+      { date: 'Now', activity: `New challenge created: ${challengeData.title}`, time: 'Just now' },
+      ...familyActivities
+    ]);
+
+    toast({
+      title: "Challenge created!",
+      description: `${challengeData.title} has been added to your family challenges.`,
+    });
+  };
+
+  const handleParticipate = (challengeId: string) => {
+    setFamilyChallenges(challenges =>
+      challenges.map(challenge => {
+        if (challenge.id === challengeId) {
+          const updatedParticipants = [...challenge.participants, currentUserId];
+          return {
+            ...challenge,
+            participants: updatedParticipants
+          };
+        }
+        return challenge;
+      })
+    );
+
+    const challenge = familyChallenges.find(c => c.id === challengeId);
+    if (challenge) {
+      setFamilyActivities([
+        { date: 'Now', activity: `You joined challenge: ${challenge.title}`, time: 'Just now' },
+        ...familyActivities
+      ]);
+
+      toast({
+        title: "Joined challenge!",
+        description: `You're now participating in ${challenge.title}.`,
+      });
+    }
+  };
+
+  const handleCompleteTask = (challengeId: string) => {
+    setFamilyChallenges(challenges =>
+      challenges.map(challenge => {
+        if (challenge.id === challengeId) {
+          const newProgress = Math.min(challenge.progress + 1, challenge.total);
+          const newProgressPercentage = (newProgress / challenge.total) * 100;
+          const isCompleted = newProgress >= challenge.total;
+          
+          return {
+            ...challenge,
+            progress: newProgress,
+            progressPercentage: newProgressPercentage,
+            isCompleted,
+            status: isCompleted ? 'Completed' : challenge.status,
+            color: isCompleted ? 'green' : challenge.color
+          };
+        }
+        return challenge;
+      })
+    );
+
+    const challenge = familyChallenges.find(c => c.id === challengeId);
+    if (challenge) {
+      const updatedChallenge = familyChallenges.find(c => c.id === challengeId);
+      const isNowCompleted = challenge.progress + 1 >= challenge.total;
+      
+      setFamilyActivities([
+        { 
+          date: 'Now', 
+          activity: isNowCompleted 
+            ? `Challenge completed: ${challenge.title}! 🎉` 
+            : `Progress made on: ${challenge.title}`, 
+          time: 'Just now' 
+        },
+        ...familyActivities
+      ]);
+
+      toast({
+        title: isNowCompleted ? "Challenge completed!" : "Task completed!",
+        description: isNowCompleted 
+          ? `Congratulations! Your family completed ${challenge.title}!` 
+          : `Great job! You made progress on ${challenge.title}.`,
+      });
+    }
   };
 
   return (
@@ -124,7 +242,13 @@ export const Family: React.FC<FamilyProps> = ({ isHighContrast }) => {
         </div>
 
         {/* Family Challenges section */}
-        <FamilyChallenges challenges={familyChallenges} />
+        <FamilyChallenges 
+          challenges={familyChallenges}
+          onCreateChallenge={handleCreateChallenge}
+          onParticipate={handleParticipate}
+          onCompleteTask={handleCompleteTask}
+          currentUserId={currentUserId}
+        />
       </div>
     </div>
   );
