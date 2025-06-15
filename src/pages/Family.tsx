@@ -1,16 +1,19 @@
-
-import React from 'react';
+import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Users, Plus, Settings, Crown, Calendar, Trophy } from 'lucide-react';
+import { Users, Calendar, Trophy } from 'lucide-react';
+import { AddFamilyMemberDialog } from '@/components/family/AddFamilyMemberDialog';
+import { FamilySettingsDialog } from '@/components/family/FamilySettingsDialog';
+import { useToast } from '@/hooks/use-toast';
 
 interface FamilyProps {
   isHighContrast: boolean;
 }
 
 export const Family: React.FC<FamilyProps> = ({ isHighContrast }) => {
+  const { toast } = useToast();
+  
   // Mock family data - in real app would come from context/API
-  const familyMembers = [
+  const [familyMembers, setFamilyMembers] = useState([
     {
       id: 1,
       name: 'Agnes',
@@ -41,7 +44,7 @@ export const Family: React.FC<FamilyProps> = ({ isHighContrast }) => {
       todaySessions: 0,
       isCurrentUser: false
     }
-  ];
+  ]);
 
   const familyActivities = [
     { date: 'Today', activity: 'Sarah completed Memory Flow', time: '2 hours ago' },
@@ -49,6 +52,22 @@ export const Family: React.FC<FamilyProps> = ({ isHighContrast }) => {
     { date: 'Yesterday', activity: 'Mike started Focus Training', time: '1 day ago' },
     { date: 'Yesterday', activity: 'Family challenge completed', time: '1 day ago' }
   ];
+
+  const handleAddMember = (newMember: any) => {
+    setFamilyMembers([...familyMembers, newMember]);
+    toast({
+      title: "Family member added!",
+      description: `${newMember.name} has been added to your family.`,
+    });
+  };
+
+  const handleSaveSettings = (settings: any) => {
+    console.log('Family settings saved:', settings);
+    toast({
+      title: "Settings saved!",
+      description: "Your family settings have been updated.",
+    });
+  };
 
   return (
     <div className={`min-h-screen ${isHighContrast ? 'bg-black text-white' : 'bg-gray-50'}`}>
@@ -62,14 +81,8 @@ export const Family: React.FC<FamilyProps> = ({ isHighContrast }) => {
             </p>
           </div>
           <div className="flex gap-4">
-            <Button className="h-12 px-6 text-lg">
-              <Plus className="h-5 w-5 mr-2" />
-              Add Family Member
-            </Button>
-            <Button variant="outline" className="h-12 px-6 text-lg">
-              <Settings className="h-5 w-5 mr-2" />
-              Family Settings
-            </Button>
+            <AddFamilyMemberDialog onAddMember={handleAddMember} />
+            <FamilySettingsDialog onSaveSettings={handleSaveSettings} />
           </div>
         </div>
 
@@ -83,7 +96,7 @@ export const Family: React.FC<FamilyProps> = ({ isHighContrast }) => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-primary">3</div>
+              <div className="text-3xl font-bold text-primary">{familyMembers.length}</div>
               <p className="text-muted-foreground">Family members</p>
             </CardContent>
           </Card>
@@ -96,7 +109,9 @@ export const Family: React.FC<FamilyProps> = ({ isHighContrast }) => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-orange-600">9 Days</div>
+              <div className="text-3xl font-bold text-orange-600">
+                {familyMembers.reduce((sum, member) => sum + member.streak, 0)} Days
+              </div>
               <p className="text-muted-foreground">Total family streak</p>
             </CardContent>
           </Card>
@@ -109,12 +124,15 @@ export const Family: React.FC<FamilyProps> = ({ isHighContrast }) => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-3xl font-bold text-green-600">3</div>
+              <div className="text-3xl font-bold text-green-600">
+                {familyMembers.reduce((sum, member) => sum + member.todaySessions, 0)}
+              </div>
               <p className="text-muted-foreground">Completed today</p>
             </CardContent>
           </Card>
         </div>
 
+        {/* Family Members and Recent Activity sections */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Family Members */}
           <Card>
@@ -134,7 +152,7 @@ export const Family: React.FC<FamilyProps> = ({ isHighContrast }) => {
                     <div>
                       <div className="flex items-center gap-2">
                         <h3 className="text-lg font-semibold">{member.name}</h3>
-                        {member.role === 'Parent' && <Crown className="h-4 w-4 text-yellow-500" />}
+                        {member.role === 'Parent' && <Trophy className="h-4 w-4 text-yellow-500" />}
                         {member.isCurrentUser && (
                           <span className="text-xs bg-primary text-primary-foreground px-2 py-1 rounded">
                             You
@@ -176,7 +194,7 @@ export const Family: React.FC<FamilyProps> = ({ isHighContrast }) => {
           </Card>
         </div>
 
-        {/* Family Challenges */}
+        {/* Family Challenges section */}
         <Card>
           <CardHeader>
             <CardTitle className="text-2xl">Family Challenges</CardTitle>
