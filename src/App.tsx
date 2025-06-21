@@ -20,6 +20,10 @@ import { ErrorPage } from "./pages/ErrorPage";
 import { Settings } from "./pages/Settings";
 import { Support } from "./pages/Support";
 import { ProgressTracking } from "./pages/ProgressTracking";
+import { About } from "./pages/About";
+import { Privacy } from "./pages/Privacy";
+import { Terms } from "./pages/Terms";
+import { Accessibility } from "./pages/Accessibility";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -39,6 +43,26 @@ const App = () => {
             <Route path="/" element={
               <MarketingLayout isHighContrast={isHighContrast}>
                 <Landing isHighContrast={isHighContrast} />
+              </MarketingLayout>
+            } />
+            <Route path="/about" element={
+              <MarketingLayout isHighContrast={isHighContrast}>
+                <About isHighContrast={isHighContrast} />
+              </MarketingLayout>
+            } />
+            <Route path="/privacy" element={
+              <MarketingLayout isHighContrast={isHighContrast}>
+                <Privacy isHighContrast={isHighContrast} />
+              </MarketingLayout>
+            } />
+            <Route path="/terms" element={
+              <MarketingLayout isHighContrast={isHighContrast}>
+                <Terms isHighContrast={isHighContrast} />
+              </MarketingLayout>
+            } />
+            <Route path="/accessibility" element={
+              <MarketingLayout isHighContrast={isHighContrast}>
+                <Accessibility isHighContrast={isHighContrast} />
               </MarketingLayout>
             } />
             <Route path="/register" element={

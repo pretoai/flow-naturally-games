@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { Phone, Mail, Shield, Heart } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 interface MarketingFooterProps {
   isHighContrast: boolean;
@@ -48,11 +49,11 @@ export const MarketingFooter: React.FC<MarketingFooterProps> = ({ isHighContrast
           <div>
             <h3 className="text-xl font-semibold mb-4">Quick Links</h3>
             <div className="space-y-2 text-lg">
-              <div><a href="#about" className="hover:text-[#4A90E2] transition-colors">About Reveflow</a></div>
-              <div><a href="#privacy" className="hover:text-[#4A90E2] transition-colors">Privacy Policy</a></div>
-              <div><a href="#terms" className="hover:text-[#4A90E2] transition-colors">Terms of Service</a></div>
-              <div><a href="#accessibility" className="hover:text-[#4A90E2] transition-colors">Accessibility Statement</a></div>
-              <div><a href="#support" className="hover:text-[#4A90E2] transition-colors">Contact Support</a></div>
+              <div><Link to="/about" className="hover:text-[#4A90E2] transition-colors">About Reveflow</Link></div>
+              <div><Link to="/privacy" className="hover:text-[#4A90E2] transition-colors">Privacy Policy</Link></div>
+              <div><Link to="/terms" className="hover:text-[#4A90E2] transition-colors">Terms of Service</Link></div>
+              <div><Link to="/accessibility" className="hover:text-[#4A90E2] transition-colors">Accessibility Statement</Link></div>
+              <div><Link to="/support" className="hover:text-[#4A90E2] transition-colors">Contact Support</Link></div>
             </div>
           </div>
 
