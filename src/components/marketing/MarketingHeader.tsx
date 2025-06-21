@@ -23,15 +23,24 @@ export const MarketingHeader: React.FC<MarketingHeaderProps> = ({ isHighContrast
       <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
         {/* Logo Section */}
         <Link to="/" className="flex items-center">
-          <div className="text-3xl font-bold text-primary">
+          <div className="text-3xl font-bold text-[#4A90E2]">
             Reveflow
           </div>
         </Link>
 
+        {/* Navigation */}
+        <nav className="hidden md:flex items-center gap-8 text-lg">
+          <a href="#about" className="hover:text-[#4A90E2] transition-colors">About</a>
+          <a href="#games" className="hover:text-[#4A90E2] transition-colors">Games</a>
+          <a href="#support" className="hover:text-[#4A90E2] transition-colors">Support</a>
+        </nav>
+
         {/* Phone Number - Center */}
-        <div className="flex items-center gap-2 text-xl font-bold text-primary">
+        <div className="flex items-center gap-2 text-xl font-bold text-[#F5A623]">
           <Phone className="h-6 w-6" />
-          1-800-REVEFLOW
+          <a href="tel:5551234567" className="hover:underline">
+            (555) 123-4567
+          </a>
         </div>
 
         {/* Right Side Actions */}
@@ -41,16 +50,11 @@ export const MarketingHeader: React.FC<MarketingHeaderProps> = ({ isHighContrast
             onToggle={toggleHighContrast}
           />
           
-          {location.pathname !== '/signin' && (
-            <Link to="/signin">
-              <Button 
-                variant="outline" 
-                className="min-h-[44px] min-w-[120px] text-lg px-6"
-              >
-                Sign In
-              </Button>
-            </Link>
-          )}
+          <Link to="/register">
+            <Button className="h-[50px] min-w-[140px] text-lg px-6 bg-[#4A90E2] hover:bg-[#357ABD]">
+              Join Beta
+            </Button>
+          </Link>
         </div>
       </div>
     </header>

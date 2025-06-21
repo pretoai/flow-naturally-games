@@ -13,27 +13,46 @@ export const MarketingFooter: React.FC<MarketingFooterProps> = ({ isHighContrast
         ? 'bg-black text-white border-white' 
         : 'bg-gray-50 text-gray-900 border-gray-200'
     } border-t-2`}>
-      <div className="max-w-6xl mx-auto px-6 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Support */}
+      <div className="max-w-6xl mx-auto px-6 py-12">
+        {/* Company Information */}
+        <div className="text-center mb-8">
+          <div className="text-3xl font-bold text-[#4A90E2] mb-2">
+            Reveflow - Where Gaming Flows Naturally
+          </div>
+          <div className="text-xl text-gray-600">
+            Brain-healthy gaming designed for seniors and families
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+          {/* Contact Information */}
           <div>
             <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
               <Phone className="h-5 w-5" />
-              We're Here to Help
+              Contact Information
             </h3>
             <div className="space-y-3 text-lg">
               <div>
-                <div className="font-semibold text-primary">Call us anytime:</div>
-                <div>1-800-REVEFLOW</div>
+                <div className="font-semibold text-[#4A90E2]">Phone:</div>
+                <div>(555) 123-4567</div>
+                <div className="text-sm text-gray-600">(Monday-Friday, 9 AM - 6 PM EST)</div>
               </div>
               <div>
-                <div className="font-semibold text-primary">Email us:</div>
+                <div className="font-semibold text-[#4A90E2]">Email:</div>
                 <div>support@reveflow.com</div>
               </div>
-              <div className="text-base text-muted-foreground">
-                Monday-Friday 8AM-8PM EST<br />
-                Saturday-Sunday 9AM-5PM EST
-              </div>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="text-xl font-semibold mb-4">Quick Links</h3>
+            <div className="space-y-2 text-lg">
+              <div><a href="#about" className="hover:text-[#4A90E2] transition-colors">About Reveflow</a></div>
+              <div><a href="#privacy" className="hover:text-[#4A90E2] transition-colors">Privacy Policy</a></div>
+              <div><a href="#terms" className="hover:text-[#4A90E2] transition-colors">Terms of Service</a></div>
+              <div><a href="#accessibility" className="hover:text-[#4A90E2] transition-colors">Accessibility Statement</a></div>
+              <div><a href="#support" className="hover:text-[#4A90E2] transition-colors">Contact Support</a></div>
             </div>
           </div>
 
@@ -41,33 +60,36 @@ export const MarketingFooter: React.FC<MarketingFooterProps> = ({ isHighContrast
           <div>
             <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
               <Shield className="h-5 w-5" />
-              Your Security Matters
+              Trust & Security
             </h3>
             <div className="space-y-2 text-lg">
               <div>• 100% Ad-Free Experience</div>
               <div>• Bank-Level Security</div>
               <div>• Privacy Guaranteed</div>
               <div>• Family-Safe Gaming</div>
-            </div>
-          </div>
-
-          {/* About Reveflow */}
-          <div>
-            <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
-              <Heart className="h-5 w-5" />
-              Made for You
-            </h3>
-            <div className="text-lg leading-relaxed">
-              Reveflow is designed specifically for adults 55+ who want 
-              brain-healthy games that are easy to use, enjoyable, and 
-              bring families together.
+              <div>• WCAG 2.1 AA Accessible</div>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-gray-300 text-center text-base text-muted-foreground">
-          <div>© 2024 Reveflow. All rights reserved. | Privacy Policy | Terms of Service</div>
-          <div className="mt-2">Proudly serving the 55+ gaming community</div>
+        {/* Social Media */}
+        <div className="text-center mb-8">
+          <h3 className="text-xl font-semibold mb-4">Connect With Us</h3>
+          <div className="flex justify-center gap-6 text-lg">
+            <a href="#facebook" className="hover:text-[#4A90E2] transition-colors">Facebook</a>
+            <a href="#instagram" className="hover:text-[#4A90E2] transition-colors">Instagram</a>
+            <a href="#linkedin" className="hover:text-[#4A90E2] transition-colors">LinkedIn</a>
+          </div>
+        </div>
+
+        {/* Legal Footer */}
+        <div className="border-t border-gray-300 pt-6 text-center">
+          <div className="text-base text-gray-600 mb-2">
+            © 2025 Reveflow. All rights reserved.
+          </div>
+          <div className="text-sm text-gray-500">
+            Games are not medical devices and are not intended to diagnose, treat, cure, or prevent any disease.
+          </div>
         </div>
       </div>
     </footer>
