@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Button } from '@/components/ui/button';
 import { Play, Users, Brain, Shield, Lock, Star, Phone, Eye, Target, Globe, Heart, CheckCircle, ChevronDown } from 'lucide-react';
@@ -69,8 +68,8 @@ export const Landing: React.FC<LandingProps> = ({ isHighContrast }) => {
         </div>
       </section>
 
-      {/* Target Audience Dual Messaging */}
-      <section className={`py-16 px-6 ${
+      {/* About Section - Target Audience Dual Messaging */}
+      <section id="about" className={`py-16 px-6 ${
         isHighContrast ? 'bg-gray-900' : 'bg-gray-50'
       }`}>
         <div className="max-w-6xl mx-auto">
@@ -205,8 +204,8 @@ export const Landing: React.FC<LandingProps> = ({ isHighContrast }) => {
         </div>
       </section>
 
-      {/* Game Preview */}
-      <section className={`py-16 px-6 ${
+      {/* Games Preview */}
+      <section id="games" className={`py-16 px-6 ${
         isHighContrast ? 'bg-gray-900' : 'bg-blue-50'
       }`}>
         <div className="max-w-6xl mx-auto">
@@ -299,6 +298,60 @@ export const Landing: React.FC<LandingProps> = ({ isHighContrast }) => {
 
           <div className="text-center text-xl text-gray-600">
             More games added monthly based on your feedback
+          </div>
+        </div>
+      </section>
+
+      {/* Support Section */}
+      <section id="support" className="py-16 px-6 bg-white">
+        <div className="max-w-6xl mx-auto text-center">
+          <h2 className="text-4xl font-bold mb-12 text-gray-900">
+            Support That Actually Helps
+          </h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            {/* Phone Support */}
+            <div className="bg-gray-50 rounded-lg p-8 shadow-lg">
+              <Phone className="h-16 w-16 text-[#4A90E2] mx-auto mb-6" />
+              <h3 className="text-2xl font-semibold mb-4">Real People, Real Help</h3>
+              <p className="text-lg text-gray-600 mb-4">
+                Call (555) 123-4567 and speak with a patient, friendly person who understands technology can be frustrating.
+              </p>
+              <div className="text-sm text-gray-500">
+                Monday-Friday, 9 AM - 6 PM EST
+              </div>
+            </div>
+
+            {/* Email Support */}
+            <div className="bg-gray-50 rounded-lg p-8 shadow-lg">
+              <Shield className="h-16 w-16 text-[#7FB069] mx-auto mb-6" />
+              <h3 className="text-2xl font-semibold mb-4">Family Support</h3>
+              <p className="text-lg text-gray-600 mb-4">
+                Adult children can help manage accounts and settings. We'll walk your family through everything together.
+              </p>
+              <div className="text-sm text-gray-500">
+                support@reveflow.com
+              </div>
+            </div>
+
+            {/* Video Tutorials */}
+            <div className="bg-gray-50 rounded-lg p-8 shadow-lg">
+              <Play className="h-16 w-16 text-[#F5A623] mx-auto mb-6" />
+              <h3 className="text-2xl font-semibold mb-4">Step-by-Step Guides</h3>
+              <p className="text-lg text-gray-600 mb-4">
+                Clear, slow-paced video tutorials that you can pause and replay as many times as you need.
+              </p>
+              <div className="text-sm text-gray-500">
+                Available 24/7 in your account
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-blue-50 rounded-lg p-8">
+            <h3 className="text-2xl font-bold mb-4 text-[#4A90E2]">We're Here for You</h3>
+            <p className="text-xl text-gray-700">
+              No question is too simple. No problem is too small. We're dedicated to making sure you have a wonderful experience with Reveflow.
+            </p>
           </div>
         </div>
       </section>

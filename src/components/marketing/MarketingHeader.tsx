@@ -3,7 +3,7 @@ import React from 'react';
 import { Button } from '@/components/ui/button';
 import { AccessibilityToggle } from '@/components/ui/accessibility-toggle';
 import { Phone } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAccessibility } from '@/hooks/useAccessibility';
 
 interface MarketingHeaderProps {
@@ -13,6 +13,20 @@ interface MarketingHeaderProps {
 export const MarketingHeader: React.FC<MarketingHeaderProps> = ({ isHighContrast }) => {
   const { toggleHighContrast } = useAccessibility();
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleNavClick = (sectionId: string) => {
+    if (location.pathname !== '/') {
+      // If not on home page, navigate to home page with hash
+      navigate(`/#${sectionId}`);
+    } else {
+      // If on home page, scroll to section
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 h-20 border-b-2 ${
@@ -30,9 +44,24 @@ export const MarketingHeader: React.FC<MarketingHeaderProps> = ({ isHighContrast
 
         {/* Navigation */}
         <nav className="hidden md:flex items-center gap-8 text-lg">
-          <a href="#about" className="hover:text-[#4A90E2] transition-colors">About</a>
-          <a href="#games" className="hover:text-[#4A90E2] transition-colors">Games</a>
-          <a href="#support" className="hover:text-[#4A90E2] transition-colors">Support</a>
+          <button 
+            onClick={() => handleNavClick('about')} 
+            className="hover:text-[#4A90E2] transition-colors cursor-pointer"
+          >
+            About
+          </button>
+          <button 
+            onClick={() => handleNavClick('games')} 
+            className="hover:text-[#4A90E2] transition-colors cursor-pointer"
+          >
+            Games
+          </button>
+          <button 
+            onClick={() => handleNavClick('support')} 
+            className="hover:text-[#4A90E2] transition-colors cursor-pointer"
+          >
+            Support
+          </button>
         </nav>
 
         {/* Phone Number - Center */}
